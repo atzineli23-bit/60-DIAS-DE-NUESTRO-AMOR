@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi chiquilla hermosa</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Lora:wght@400;700&display=swap');
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            height: 100%;
+            font-family: 'Lora', serif;
+            cursor: default; /* Cursor predeterminado para permitir botones */
+            color: #fff;
+            position: relative;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Degradado de rojos oscuros y púrpuras para un look más dramático y romántico */
+            background: linear-gradient(135deg, #4b0000 0%, #800000 50%, #6a0000 100%); 
+            z-index: -2;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .star {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+
+        @keyframes twinkle {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.5); opacity: 0; }
+        }
+
+        #intro-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        #intro-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: #ffcccc; /* Rojo claro para el texto de bienvenida */
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: scaleIn 2s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .floating-element {
+            position: absolute;
+            animation: float 15s ease-in-out infinite;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            pointer-events: none;
+            opacity: 0.8;
+        }
+        .floating-heart {
+            font-size: 2.2rem;
+            opacity: 0.9;
+            color: #ff0000; /* Corazón rojo vibrante */
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+            25% { transform: translateY(-30px) translateX(20px) scale(1.05); }
+            50% { transform: translateY(-5px) translateX(-15px) scale(1); }
+            75% { transform: translateY(-25px) translateX(10px) scale(0.95); }
+        }
+
+        #proposal-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            transition: opacity 1.5s ease-in-out;
+            opacity: 0;
+            position: relative; /* Para posicionar los botones */
+        }
+
+        #proposal-screen h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ffcccc; /* Tono rojo claro */
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        #proposal-screen img {
+            width: 80%;
+            max-width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.4);
+            animation: zoomIn 1.5s ease-out forwards;
+            border: 3px solid #ff6666; /* Borde rojo suave */
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .action-button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            background-color: #ff6666; /* Rojo suave */
+            color: #330000; /* Rojo oscuro para el texto del botón */
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            margin: 10px; /* Espaciado entre botones */
+        }
+        .action-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background-color: #ff3333; /* Rojo más intenso al pasar el ratón */
+        }
+
+        #card-screen {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1.5s ease-in-out;
+            opacity: 0;
+            transform-style: preserve-3d;
+            position: relative; /* Para posicionar los botones */
+        }
+
+        .page-turn {
+            width: 70%;
+            max-width: 600px;
+            height: 80%;
+            max-height: 800px;
+            perspective: 1500px;
+            transform-style: preserve-3d;
+            animation: flipIn 1s forwards;
+            position: relative;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+            color: #4a4a4a;
+            padding: 30px 40px;
+            overflow-y: auto;
+            text-align: left;
+        }
+        .page-turn h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 25px;
+            color: #d84a4a; /* Rojo oscuro para el título de la carta */
+        }
+        .page-turn p {
+            font-family: 'Lora', serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        .page-turn p:last-of-type {
+            margin-bottom: 0;
+        }
+
+        @keyframes flipIn {
+            from { transform: rotateY(90deg) scale(0.5); opacity: 0; }
+            to { transform: rotateY(0deg) scale(1); opacity: 1; }
+        }
+
+        #cards-grid-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            position: relative;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            gap: 5px;
+            position: absolute;
+            width: 90%;
+            height: 90%;
+        }
+
+        .small-card {
+            background-color: #ff6666; /* Rojo suave para las tarjetas */
+            border-radius: 5px;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #330000; /* Texto oscuro para las tarjetas */
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .small-card:hover {
+            transform: scale(1.1);
+            background-color: #ff3333; /* Rojo más intenso al pasar el ratón */
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #4b0000 0%, #800000 100%); /* Fondo del modal a juego */
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            max-width: 80%;
+            animation: modalPop 0.5s ease-out;
+            color: #ffcccc; /* Texto claro para el modal */
+            font-family: 'Lora', serif;
+            font-size: 1.5rem;
+        }
+
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffcccc; /* Color claro para la 'x' */
+            cursor: pointer;
+        }
+
+        .section-title {
+            position: absolute;
+            top: 10%;
+            font-size: 2.5rem;
+            color: #ffcccc;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Contenedor para los botones de navegación */
+        .navigation-buttons {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+        .navigation-buttons button {
+            margin: 0 15px; /* Espaciado entre botones */
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="audio" loop>
+        <source src="cancion_especial.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="background"></div>
+
+    <div id="intro-screen">
+        <div id="intro-text">Felices dos meses, amor</div>
+        <div id="floating-elements-container"></div>
+        <div class="navigation-buttons">
+            <button id="next-intro-btn" class="action-button">Avanzar</button>
+        </div>
+    </div>
+
+    <div id="proposal-screen">
+        <h2>Nos vamos a casar</h2>
+        <img id="proposal-photo" src="foto_nosotros.jpg" alt="Nosotros">
+        <div class="navigation-buttons">
+            <button id="prev-proposal-btn" class="action-button">Regresar</button>
+            <button id="next-proposal-btn" class="action-button">Avanzar</button>
+        </div>
+    </div>
+
+    <div id="card-screen">
+        <div class="page-turn">
+            <h3>💌 Carta para mi Princesa Chicuela, Amor de mi Alma</h3>
+            <p>Mi chiquilla hermosa,te voy a preñar y tendremos a tostadita de tinga…</p>
+            <p>Nunca dejaré de maravillarme de cómo llegaste a mi vida de la nada, como un destello que iluminó todo. Si aquel día no hubiera entrado a aquel live de TikTok, quizá nunca habría conocido a mi Princesa Chicuela, y hoy no puedo imaginar un solo instante sin ti. Cada risa, cada palabra, cada gesto tuyo se han vuelto indispensables para mí, mi sobrecito de Capsu.</p>
+            <p>Cuando hablamos y decimos lo mismo al mismo tiempo, siento que somos twins, sincronizados en cada pensamiento y emoción. Esa conexión me hace sentirnos inseparables, como nuestros rizos entrelazados: a veces frágiles, a veces fuertes, pero siempre sosteniéndonos mutuamente. Como cuando Barbie y su príncipe descubren mundos llenos de sueños, así siento nuestra historia: llena de aventuras, de magia y de momentos compartidos que se vuelven eternos.</p>
+            <p>Mi amorcito, cada parte de ti me enamora: tus ojos brillantes que me hipnotizan, tus labios que despiertan mis suspiros, tu cabello rizado que baila al viento, tu piel, tu cuerpo… incluso tus pies me parecen perfectos. Cada detalle tuyo me hace sentir como en La La Land, bailando entre luces y emociones, donde el mundo se detiene y solo existimos tú y yo. Quisiera abrazarte, tocarte, sentir cada curva y cada suspiro, y que nuestras miradas y manos se encuentren como si ya fuéramos uno solo.</p>
+            <p>Como tu Cascanueces, fuerte y protector, siempre estoy listo para cuidarte y amarte, mi Princesa Chicuela. Cada abrazo que imagino contigo, cada caricia, cada suspiro, es un hechizo que nos une. Como en La Princesa y el Sapo, la verdadera magia surge del amor y la confianza que nos tenemos; contigo, cada roce, cada instante compartido, despierta una pasión dulce, intensa y eterna, incluso a distancia.</p>
+            <p>Mi chiquilla berrinchuda, aunque a veces sientas que no eres suficiente, recuerda que eres perfecta, hermosa, inteligente y capaz de todo. Cada carta, cada Vaquita, cada flor que te envío es un pedazo de mi corazón, un recordatorio de que siempre estoy contigo, consentida y amada. Como en Monster High, nuestra autenticidad y diferencia nos hacen invencibles, únicos y completos. Y sí, mi bebé hermosa, cada pensamiento mío contigo despierta un deseo profundo de amarte, de fundirme contigo, de recorrer cada instante juntos, de imaginar nuestras noches y nuestro amor en cada forma posible.</p>
+            <p>Y sí, mi preciosa, hay un deseo que guardo para ti: quiero explorar cada abrazo, cada caricia, cada momento íntimo con ternura y pasión contenida. Soñar con nuestros hijos, imaginar nuestro hogar, amarte en cuerpo y alma. Como en Coraline, la aventura y la sorpresa nos acompañan siempre, y contigo cada instante se transforma en un mundo nuevo, lleno de emoción, ternura y deseo.</p>
+            <p>Mi chiquilla preciosa, gracias por estos 60 días de risas, magia y amor. Gracias por entrar en mi vida espontáneamente y llenarla de felicidad. Gracias por ser mi rizo entrelazado, mi twin, mi Vaquita, mi Princesa Chicuela, mi amor eterno. Este es solo el inicio de nuestra historia, y sé que lo que viene será infinito, mágico y absolutamente nuestro. En diciembre y en todos los días que sigan, me siento feliz de conocerte, de amarte, de estar contigo y con tu familia, y de imaginar nuestro futuro juntos lleno de alegría, pasión, hijos y amor eterno.</p>
+            <p>Siempre tuyo. ❤️</p>
+        </div>
+        <div class="navigation-buttons">
+            <button id="prev-card-btn" class="action-button">Regresar</button>
+            <button id="next-card-btn" class="action-button">Avanzar</button>
+        </div>
+    </div>
+
+    <div id="cards-grid-screen">
+        <h2 class="section-title">Elige una cartita</h2>
+        <div class="card-container"></div>
+        <div class="navigation-buttons">
+            <button id="prev-grid-btn" class="action-button">Regresar</button>
+        </div>
+    </div>
+
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <p id="card-message"></p>
+        </div>
+    </div>
+
+    <script>
+        const introScreen = document.getElementById('intro-screen');
+        const proposalScreen = document.getElementById('proposal-screen');
+        const cardScreen = document.getElementById('card-screen');
+        const cardsGridScreen = document.getElementById('cards-grid-screen');
+        const audio = document.getElementById('audio');
+
+        // Botones de navegación
+        const nextIntroBtn = document.getElementById('next-intro-btn');
+        const prevProposalBtn = document.getElementById('prev-proposal-btn');
+        const nextProposalBtn = document.getElementById('next-proposal-btn');
+        const prevCardBtn = document.getElementById('prev-card-btn');
+        const nextCardBtn = document.getElementById('next-card-btn');
+        const prevGridBtn = document.getElementById('prev-grid-btn');
+
+        const modal = document.getElementById('myModal');
+        const closeBtn = document.querySelector('.close-button');
+        const cardMessage = document.getElementById('card-message');
+
+        const floatingApodos = Array(15).fill("chiquilla");
+        const floatingCorazones = ["❤️"];
+        const numFloatingHearts = 25;
+
+        const allCards = {
+            triste: [
+                "Eres mi chiquilla hermosa, y hasta la tristeza se rinde ante tu luz.",
+                "Tu rizo frágil se entrelaza con el mío. No estás sola, mi beba hermosa.",
+                "Cuando el mundo se sienta pesado, cierra los ojos y escucha a tu cascanueces. Siempre estoy contigo.",
+                "Recuerda que tu vaquita siempre estará contigo, sin importar qué.",
+                "No importa el momento, mi chiquilla necia, siempre seremos nosotros contra el mundo.",
+                "Incluso en tus días grises, eres perfecta. Nunca lo olvides.",
+                "Respira profundo. Tu sobrecito de Capsu te abraza fuerte desde la distancia.",
+                "Sé que a veces eres un rizo chiquito, pero yo soy tu rizo grande, y juntos somos invencibles.",
+                "El sol saldrá de nuevo. Mientras tanto, tu chiquilla te espera al otro lado de la pantalla.",
+                "No hay nada que no podamos superar. Juntos, siempre.",
+                "La magia de nuestro amor es más fuerte que cualquier tristeza, preciosota."
+            ],
+            feliz: [
+                "¡No hay nada más hermoso que verte sonreír! Amo a mi chiquilla necia.",
+                "Así es la felicidad, mi amor de mi alma, un momento que se siente infinito a tu lado.",
+                "Nuestros rizos se entrelazan, y mi corazón explota de alegría por ti.",
+                "Me siento el hombre más afortunado por tener a mi beba hermosa.",
+                "Tú y yo, juntos, como Barbie y su príncipe. La magia es real.",
+                "Cuando sonríes, el mundo entero se ilumina. Gracias por ser mi felicidad.",
+                "Por cada risa, cada palabra, y cada gesto. Eres mi chiquilla hermosa.",
+                "Esta felicidad es solo el principio. Prepárate, mi chiquilla, para una vida llena de risas.",
+                "Así es como se siente estar en La La Land, bailando solo contigo.",
+                "Vaquia siempre te cuidara, es la forma en la que estoy contigo bebe.",
+                "Cada momento contigo es un sueño hecho realidad."
+            ],
+            encima: [
+                "Cuando sientas que el mundo te cae encima, recuerda que el universo entero se detiene para verte.",
+                "Eres mi sobrecito de Catsup, la dosis de fuerza que necesito. Siempre te daré la fuerza que necesites.",
+                "Como tu cascanueces, siempre estaré aquí para protegerte de cualquier obstáculo.",
+                "Nuestros rizos, a veces frágiles, a veces fuertes, siempre se sostendrán mutuamente.",
+                "Te recuerdo que eres mi beba hermosa, y no hay nada que no puedas superar. Eres más fuerte de lo que crees.",
+                "La vida es un viaje, y yo quiero recorrer cada instante a tu lado, sin importar los baches.",
+                "Recuerda que eres perfecta, hermosa, inteligente y capaz de todo. Eres mi preciosa.",
+                "Como en Monster High, nuestra autenticidad y diferencia nos hacen invencibles."
+            ]
+        };
+
+        const totalCards = 100;
+        const cardMessages = [];
+        const tristezaCount = 35;
+        const felicidadCount = 45;
+        const encimaCount = 20;
+
+        function fillCardMessages() {
+            function getRandomItem(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+            for (let i = 0; i < tristezaCount; i++) {
+                cardMessages.push(getRandomItem(allCards.triste));
+            }
+            for (let i = 0; i < felicidadCount; i++) {
+                cardMessages.push(getRandomItem(allCards.feliz));
+            }
+            for (let i = 0; i < encimaCount; i++) {
+                cardMessages.push(getRandomItem(allCards.encima));
+            }
+            while (cardMessages.length < totalCards) {
+                 cardMessages.push(getRandomItem(allCards.triste)); // Rellena si faltan
+            }
+            shuffleArray(cardMessages);
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function createStars() {
+            const numStars = 50;
+            const background = document.querySelector('.background');
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.top = `${Math.random() * 100}vh`;
+                star.style.left = `${Math.random() * 100}vw`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                star.style.animationDelay = `${Math.random() * 2}s`;
+                background.appendChild(star);
+            }
+        }
+
+        function createFloatingElements() {
+            const container = document.getElementById('floating-elements-container');
+            floatingApodos.forEach(el => {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.textContent = el;
+                element.style.top = `${Math.random() * 80 + 10}vh`;
+                element.style.left = `${Math.random() * 80 + 10}vw`;
+                element.style.animationDelay = `${Math.random() * 8}s`;
+                element.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                container.appendChild(element);
+            });
+            for(let i = 0; i < numFloatingHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-element floating-heart';
+                heart.textContent = floatingCorazones[0]; // Siempre corazón rojo
+                heart.style.top = `${Math.random() * 80 + 10}vh`;
+                heart.style.left = `${Math.random() * 80 + 10}vw`;
+                heart.style.animationDelay = `${Math.random() * 8}s`;
+                heart.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                container.appendChild(heart);
+            }
+        }
+
+        function showScreen(screenToShow) {
+            const screens = [introScreen, proposalScreen, cardScreen, cardsGridScreen];
+            screens.forEach(screen => {
+                screen.style.opacity = 0;
+                setTimeout(() => {
+                    screen.style.display = 'none';
+                }, 1500); // Coincide con la duración de la transición
+            });
+
+            setTimeout(() => {
+                screenToShow.style.display = 'flex';
+                screenToShow.style.opacity = 1;
+                if (screenToShow === cardsGridScreen && !screenToShow.dataset.cardsCreated) {
+                    createCards();
+                    screenToShow.dataset.cardsCreated = true; // Marca que las tarjetas ya se crearon
+                }
+            }, 1500);
+        }
+
+        // Navegación
+        nextIntroBtn.addEventListener('click', () => {
+            audio.play().catch(e => console.error("Error al reproducir el audio:", e));
+            showScreen(proposalScreen);
+        });
+        prevProposalBtn.addEventListener('click', () => {
+            audio.pause();
+            audio.currentTime = 0; // Reinicia la canción al regresar
+            showScreen(introScreen);
+        });
+        nextProposalBtn.addEventListener('click', () => showScreen(cardScreen));
+        prevCardBtn.addEventListener('click', () => showScreen(proposalScreen));
+        nextCardBtn.addEventListener('click', () => showScreen(cardsGridScreen));
+        prevGridBtn.addEventListener('click', () => showScreen(cardScreen));
+
+
+        function createCards() {
+            const cardContainer = document.querySelector('.card-container');
+            cardContainer.innerHTML = ''; // Limpiar si ya hay cartas
+            fillCardMessages();
+            cardMessages.forEach((message, index) => {
+                const card = document.createElement('div');
+                card.className = 'small-card';
+                card.textContent = `Chiquilla ❤️`; // Texto "Chiquilla ❤️"
+                card.style.animationDelay = `${Math.random() * 1}s`;
+                card.style.transform = `scale(0)`;
+                card.style.transition = 'transform 0.5s ease-out';
+                setTimeout(() => {
+                    card.style.transform = `scale(1)`;
+                }, 50 + index * 10);
+                card.addEventListener('click', () => showModal(message));
+                cardContainer.appendChild(card);
+            });
+        }
+
+        function showModal(message) {
+            cardMessage.textContent = message;
+            modal.style.display = 'flex';
+        }
+
+        closeBtn.onclick = () => {
+            modal.style.display = 'none';
+        };
+
+        window.onclick = (event) => {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+        
+        createStars();
+        createFloatingElements();
+    </script>
+</body>
+</html>
